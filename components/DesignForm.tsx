@@ -31,7 +31,7 @@ useEffect(() => {
   }
 }, [actionState])
   return (
-    <div className='flex w-full bg-primary-foreground'>
+    <div className='flex w-full '>
     <div className='rounded-2xl flex flex-col gap-5 transition-all duration-300 ease-in-out w-full' style={{transform: step === 'theme' ? 'translateX(-130%)' : 'translateX(0)'}}>
   <h3 className='text-2xl font-semibold'>Design</h3>
   <p className='text-sm text-gray-500'>Customize your links to match your brand.</p>
@@ -74,7 +74,7 @@ useEffect(() => {
       <button type='submit' className='bg-brand absolute top-5 right-5 text-sm py-2 px-4 rounded text-white font-medium mt-7 hover:bg-brand transition-all'>Save Changes</button>
        </form>
     </div>
-    <div className='bg-primary-foreground rounded-2xl flex flex-col gap-5 transition-all duration-300 ease-in-out absolute w-full' style={{transform: step === 'theme' ? 'translateX(0)' : 'translateX(120%)'}}>
+    <div className='rounded-2xl flex flex-col gap-5 transition-all duration-300 ease-in-out absolute w-full' style={{transform: step === 'theme' ? 'translateX(0)' : 'translateX(120%)'}}>
     <button className='absolute top-0 left-0' onClick={()=> setStep('details')}><ChevronLeft className='w-7 h-7 text-gray-500' /></button>
     <h3 className='text-2xl font-semibold text-center mr-10'>Customize</h3>
      <ThemeStep selected={selectedtheme} onSelect={setselectedTheme} onNext={() => {setStep('details')}} onSkip={() => {setStep('details')}} />

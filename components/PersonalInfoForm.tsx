@@ -3,7 +3,8 @@ import React, {useActionState, useEffect} from 'react'
 import { UploadButton } from "@/lib/uploadthing"
 import Image from "next/image"
 import toast from 'react-hot-toast'
-import {updateProfile} from "@/app/actions/auth"
+import { updateProfile} from "@/app/actions/auth"
+import DeleteAcc from './DeleteAcc'
 const PersonalInfoForm = ({ user }: { user: any }) => {
     const [avatarUrl, setAvatarUrl] = React.useState<string | null>(user?.avatarUrl || null)
     const [state, formAction, isPending] = useActionState(updateProfile, null)
@@ -15,7 +16,6 @@ const PersonalInfoForm = ({ user }: { user: any }) => {
             toast.error(`Error updating profile: ${state.error}`)
         }
     }, [state])
-
   return (
     <div className='bg-sidebar-accent p-10 rounded-2xl relative'>
         <h2 className='text-2xl font-bold mb-5'>Personal Information</h2>
@@ -58,6 +58,7 @@ const PersonalInfoForm = ({ user }: { user: any }) => {
                 {isPending ? "Saving..." : "Save"}
             </button>
         </form>
+       
     </div>
   )
 }

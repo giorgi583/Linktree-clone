@@ -25,7 +25,7 @@ const page = async () => {
     <div >
       <DashboardHeader username={user?.username} name={user?.name}/>
       <LinkProfile user={user} links={links}/>
-      <ThemeToggle />
+      
       </div>
   )
 }

@@ -174,3 +174,14 @@ export async function updateProfile(prevState: any, formData: FormData) {
     return { success: true 
   }
 }
+
+export async function deleteAccount(prevState: any) {
+  const session = await auth()
+  if (!session?.user?.id) {
+    return { error: "Not signed in" }
+  }
+  await prisma.user.delete({
+    where: { id: session.user.id },
+  })
+  redirect("/")
+}

@@ -69,11 +69,11 @@ export function ThemeStep({
       </div>
 
       <div className="flex justify-between">
-       {pathname !== '/dashboard/links' && <Button type="button" variant="ghost" onClick={onSkip}>
+       {pathname === '/onboarding' && <Button type="button" variant="ghost" onClick={onSkip}>
           Skip
         </Button>}
         <Button type="button" onClick={onNext}>
-         {pathname === '/dashboard/links' ? 'Save' : 'Next' }
+         {pathname !== '/onboarding' ? 'Save' : 'Next' }
         </Button>
       </div>
     </div>
