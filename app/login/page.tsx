@@ -32,12 +32,12 @@ const page = () => {
             <h2 className="text-3xl font-semibold text-teal-800">Login</h2>
             <form action={formAction} className="flex flex-col gap-6">
                 <div className="flex flex-col relative group">
-                    <input placeholder=" " type="email" id="email" name="email" className='pl-8 p-2 peer'/>
+                    <input placeholder=" " type="email" id="email" name="email" className='pl-8 p-2 peer text-black'/>
                     <label className="absolute px-1 top-[25%] left-10 bg-gray-50 text-gray-500 group-focus-within:text-blue-600 group-focus-within:scale-80 group-focus-within:-translate-x-5 group-focus-within:-translate-y-5 transition-all duration-300 peer-placeholder-shown:block peer-[:not(:placeholder-shown)]:hidden" htmlFor="email">Email</label>
                     <Mail size={20} className='absolute top-[30%] left-2 text-gray-500'/>
                 </div>
                 <div className="flex flex-col relative group">
-                    <input placeholder=" " type="password" id="password" name="password" className='pl-8 p-2 peer'/>
+                    <input placeholder=" " type="password" id="password" name="password" className='pl-8 p-2 peer text-black'/>
                     <label className="absolute px-1 top-[25%] left-10 bg-gray-50 text-gray-500 group-focus-within:text-blue-600 group-focus-within:scale-80 group-focus-within:-translate-x-5 group-focus-within:-translate-y-5 transition-all duration-300 peer-placeholder-shown:block peer-[:not(:placeholder-shown)]:hidden" htmlFor="password">Password</label>
                     <Lock size={20} className='absolute top-[30%] left-2 text-gray-500'/>
                 </div>

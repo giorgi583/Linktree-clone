@@ -72,9 +72,9 @@ export function ThemeStep({
        {pathname === '/onboarding' && <Button type="button" variant="ghost" onClick={onSkip}>
           Skip
         </Button>}
-        <Button type="button" onClick={onNext}>
+       {pathname !== '/dashboard/settings' && <Button type="button" onClick={onNext}>
          {pathname !== '/onboarding' ? 'Save' : 'Next' }
-        </Button>
+        </Button>}
       </div>
     </div>
   )

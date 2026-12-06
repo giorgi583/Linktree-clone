@@ -1,20 +1,30 @@
 // components/profile-setup-wizard.tsx
 "use client"
-import { useState, useActionState } from "react"
+import { useState, useActionState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { setProfile } from "@/app/actions/auth"
+import {updateTheme} from "@/app/actions/prefferences"
 import { ThemeStep } from "./themeSelector"
 import { DetailsStep } from "./avatarBioForm"
 import { usePathname } from "next/navigation"
-export function ProfileSetupWizard() {
+import toast from "react-hot-toast"
+export function ProfileSetupWizard({user}: { user?: any }) {
   const [step, setStep] = useState<"theme" | "details">("theme")
-  const [theme, setTheme] = useState("default")
+  const [theme, setTheme] = useState(user?.theme || "default")
   const [state, formAction, isPending] = useActionState(setProfile, null)
+  const [updateState, updateAction, isUpdating] = useActionState(updateTheme, null)
  const pathname = usePathname()
- console.log("pathname:", pathname==='/dashboard/settings')
+ useEffect(() => {
+  if (updateState?.success) {
+    toast.success('Theme updated successfully')
+  }
+  if (updateState?.error) {
+    toast.error('Failed to update theme:' + updateState.error)
+  }
+}, [updateState])
  if(pathname === '/dashboard/settings') {
  return (
-  <form className="min-w-100" action={formAction}>
+  <form className="min-w-100" action={updateAction}>
      <input type="hidden" name="theme" value={theme} />
   <motion.div
             key="theme"
@@ -29,7 +39,10 @@ export function ProfileSetupWizard() {
               onSkip={() => setStep("details")} // skip just keeps the default/current value
             />
           </motion.div>
-          </form>
+          <button className="bg-brand text-white hover:bg-brand/90 p-2 rounded-md" type="submit" disabled={isUpdating}>
+            {isUpdating ? "Saving..." : "Save"}
+          </button>
+        </form>
  )
  }
   return (

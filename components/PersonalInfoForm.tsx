@@ -1,6 +1,7 @@
 "use client"
 import React, {useActionState, useEffect} from 'react'
 import { UploadButton } from "@/lib/uploadthing"
+import defaultAvatar from '../public/user-icon.webp'
 import Image from "next/image"
 import toast from 'react-hot-toast'
 import { updateProfile} from "@/app/actions/auth"
@@ -24,7 +25,7 @@ const PersonalInfoForm = ({ user }: { user: any }) => {
           <div className='flex gap-4 max-w-200 items-center bg-background/30 p-3 rounded-lg'>
             <div className='flex items-end relative'>
                 <div className='w-35 h-35 rounded-full overflow-hidden relative'>
-                    <Image src={ avatarUrl || '/default-avatar.png'} alt="avatar preview" width={84} height={84} className="rounded-full mb-2 w-35 h-35" />
+                    <Image src={ avatarUrl || defaultAvatar} alt="avatar preview" width={84} height={84} className="rounded-full mb-2 w-35 h-35" />
                 </div>
                     <UploadButton className="bg-black/30 rounded max-w-30 px-2 text-sm max-h-12 absolute -bottom-5 left-10"
                       endpoint="avatarUploader"

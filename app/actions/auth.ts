@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs"
 import { redirect } from "next/navigation"
 import { AuthError } from "next-auth"
 import { prisma } from "@/lib/db"
-import {signupSchema, usernameSchema, loginSchema, profileSchema} from "@/lib/schemas"
+import {signupSchema, usernameSchema, loginSchema, profileSchema, passwordChangeSchema} from "@/lib/schemas"
 import { auth } from "@/auth"
 import { Prisma } from "@/lib/generated/prisma/browser"
 import { revalidatePath } from "next/cache"
@@ -174,7 +174,45 @@ export async function updateProfile(prevState: any, formData: FormData) {
     return { success: true 
   }
 }
-
+export async function changePassword(prevState: any, formData: FormData) {
+  const session = await auth()
+  if (!session?.user?.id) {
+    return { error: "Not signed in" }
+  }
+  const currentPassword = formData.get("currentPassword")
+  const newPassword = formData.get("newPassword")
+  const confirmNewPassword = formData.get("confirmNewPassword")
+  if(!currentPassword || !newPassword || !confirmNewPassword) {
+    return { error: "All fields are required" }
+  }
+  if(newPassword !== confirmNewPassword) {
+    return { error: "New passwords do not match" }
+  }
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+  })
+  if (!user || !user.password) {
+    return { error: "User not found or password not set" }
+  }
+  const isMatch = await bcrypt.compare(currentPassword as string, user.password)
+  if (!isMatch) {
+    return { error: "Current password is incorrect" }
+  }
+  const parsed = passwordChangeSchema.safeParse({
+    currentPassword,
+    newPassword,
+    confirmNewPassword
+  })
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0].message }
+  }
+  const hashedPassword = await hashPassword(newPassword as string)
+  await prisma.user.update({
+    where: { id: session.user.id },
+    data: { password: hashedPassword },
+  })
+  return { success: true }
+}
 export async function deleteAccount(prevState: any) {
   const session = await auth()
   if (!session?.user?.id) {

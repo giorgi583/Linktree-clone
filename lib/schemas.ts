@@ -68,3 +68,14 @@ export const linkSchema = z.discriminatedUnion("type", [
     url: httpUrl,
   }),
 ])
+export const passwordChangeSchema = z.object({
+  currentPassword: z.string().min(1),
+  newPassword: z.string()
+  .min(8, "Password must be at least 8 characters")
+  .max(60, "Password must be at most 60 characters")
+  .regex(
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+={}\[\]])(?=.*[\s\S]).*$/,
+    "Password must contain uppercase, lowercase, a number, and a special character"
+  ),
+  confirmNewPassword: z.string().min(1),
+})
