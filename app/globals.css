@@ -210,9 +210,10 @@ textarea:focus {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--brand-secondary);
+  appearance: none;
+  /* background: var(--brand-secondary);
   border-radius: 9999px;  
-  color: #f44141;
+  color: #f44141; */
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {

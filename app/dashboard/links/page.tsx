@@ -39,11 +39,11 @@ const page = async () => {
     }
   })
   return (
-    <div>
+    <div className='max-sm:pb-20'>
      <Link href="/dashboard" className="text-sm text-brand-secondary transition-colors duration-200 my-10 rounded-full p-2 hover:bg-brand-secondary/10">
         &larr; Back to Dashboard
       </Link>
-      <div className="grid grid-cols-2 mt-20">
+      <div className="grid grid-cols-2 mt-20 max-lg:grid-cols-1 gap-10 max-xl:gap-5">
         <EditLinkPage user={user} links={links} socials={socials}/>
        <PublicPagePreview user={user} links={links} socials={socials}/>  
       </div>

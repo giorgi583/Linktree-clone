@@ -102,7 +102,7 @@ export function DashboardNav({
         </button>
       </div>
     </aside>
-    <aside className="fixed bottom-2 left-2 right-2 z-50 flex gap-2 rounded-full border border-[#e7e5e4] bg-[#fefefe] px-5 py-3 text-stone-500 sm:hidden max-[400px]:px-3 max-[400px]:py-2">
+    <aside className="fixed bottom-2 left-2 right-2 z-50 flex gap-2 rounded-full border border-border backdrop-blur-lg px-5 py-3 text-brand-tertiary sm:hidden max-[400px]:px-3 max-[400px]:py-2 z-150">
      <nav className="flex items-center justify-between w-full gap-1 px-2">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
 
@@ -114,7 +114,7 @@ export function DashboardNav({
                 className={`flex items-center gap-3 rounded-md px-3 py-2 text-base transition-colors ${
                   isActive
                     ? "bg-brand-secondary/10 text-brand-secondary font-medium"
-                    : "text-stone-600 hover:bg-stone-100"
+                    : "text-foreground hover:bg-stone-100"
                 }`}
               >
                 <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />

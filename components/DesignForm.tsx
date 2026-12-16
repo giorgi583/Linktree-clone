@@ -55,23 +55,23 @@ useEffect(() => {
        </div>
        <form action={formAction} className='grid grid-cols-2 gap-2'>
         <input readOnly type='text' hidden id='theme' name='theme' value={selectedtheme || theme.label}></input>
-      <div className='flex justify-between gap-2 items-center p-2 rounded-lg border border-chart'>
-        <label htmlFor="background">Background</label>
-        <input disabled={!enabledCustomColors}  className='h-10 w-10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer appearance-none bg-transparent rounded-full border-0 p-0' type="color" id="background" name="background" value={customColors.background} onChange={(e)=> setCustomColors({...customColors, background: e.target.value})}/>
+      <div className='flex justify-between gap-2 items-center p-2 rounded-lg border border-chart max-xl:p-1 max-xl:gap-1'>
+        <label htmlFor="background" className='text-sm min-xl:text-base'>Background</label>
+        <input disabled={!enabledCustomColors}  className='h-10 w-10 max-lg:h-7 max-lg:w-7 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer appearance-none bg-transparent rounded-full border-0 p-0' type="color" id="background" name="background" value={customColors.background} onChange={(e)=> setCustomColors({...customColors, background: e.target.value})}/>
       </div>
-      <div className='flex justify-between gap-2 items-center p-2 rounded-lg border border-chart'>
-        <label htmlFor="textColor">Text Color</label>
-        <input disabled={!enabledCustomColors}  className='h-10 w-10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer appearance-none bg-transparent rounded-full border-0 p-0' type="color" id="textColor" name="textColor" value={customColors.textColor} onChange={(e)=> setCustomColors({...customColors, textColor: e.target.value})}/>
+      <div className='flex justify-between gap-2 items-center p-2 rounded-lg border border-chart max-xl:p-1 max-xl:gap-1'>
+        <label htmlFor="textColor" className='text-sm min-xl:text-base'>Text Color</label>
+        <input disabled={!enabledCustomColors}  className='h-10 w-10 max-lg:h-7 max-lg:w-7 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer appearance-none bg-transparent rounded-full border-0 p-0' type="color" id="textColor" name="textColor" value={customColors.textColor} onChange={(e)=> setCustomColors({...customColors, textColor: e.target.value})}/>
       </div>
-      <div className='flex justify-between gap-2 items-center p-2 rounded-lg border border-chart'>
-        <label htmlFor="buttonColor">Button Color</label>
-        <input disabled={!enabledCustomColors}  className='h-10 w-10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer appearance-none bg-transparent rounded-full border-0 p-0' type="color" id="buttonColor" name="buttonColor" value={customColors.buttonColor} onChange={(e)=> setCustomColors({...customColors, buttonColor: e.target.value})}/>
+      <div className='flex justify-between gap-2 items-center p-2 rounded-lg border border-chart max-xl:p-1 max-xl:gap-1'>
+        <label htmlFor="buttonColor" className='text-sm min-xl:text-base'>Button Color</label>
+        <input disabled={!enabledCustomColors}  className='h-10 w-10 max-lg:h-7 max-lg:w-7 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer appearance-none bg-transparent rounded-full border-0 p-0' type="color" id="buttonColor" name="buttonColor" value={customColors.buttonColor} onChange={(e)=> setCustomColors({...customColors, buttonColor: e.target.value})}/>
       </div>
-      <div className='flex justify-between gap-2 items-center p-2 rounded-lg border border-chart'>
-        <label htmlFor="buttonText">Button Text</label>
-        <input disabled={!enabledCustomColors}  className='h-10 w-10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer appearance-none bg-transparent rounded-full border-0 p-0' type="color" id="buttonText" name="buttonText" value={customColors.buttonText} onChange={(e)=> setCustomColors({...customColors, buttonText: e.target.value})}/>
+      <div className='flex justify-between gap-2 items-center p-2 rounded-lg border border-chart max-xl:p-1 max-xl:gap-1'>
+        <label htmlFor="buttonText" className='text-sm min-xl:text-base'>Button Text</label>
+        <input disabled={!enabledCustomColors}  className='h-10 w-10 max-lg:h-7 max-lg:w-7 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer appearance-none bg-transparent rounded-full border-0 p-0' type="color" id="buttonText" name="buttonText" value={customColors.buttonText} onChange={(e)=> setCustomColors({...customColors, buttonText: e.target.value})}/>
       </div>
-      <button type='submit' className='bg-brand absolute top-5 right-5 text-sm py-2 px-4 rounded text-white font-medium mt-7 hover:bg-brand transition-all'>Save Changes</button>
+      <button type='submit' className='bg-brand absolute -top-5 right-5 text-sm py-2 px-4 rounded text-white font-medium mt-7 hover:bg-brand transition-all'>Save Changes</button>
        </form>
     </div>
     <div className='rounded-2xl flex flex-col gap-5 transition-all duration-300 ease-in-out absolute w-full' style={{transform: step === 'theme' ? 'translateX(0)' : 'translateX(120%)'}}>
