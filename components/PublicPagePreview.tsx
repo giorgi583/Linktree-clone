@@ -8,8 +8,8 @@ const PublicPagePreview = ({user, links, socials}: any) => {
   const customColors = user?.customColors ?? null;  
   const time = new Date().getHours() + ':' + new Date().getMinutes().toString().padStart(2, '0');
   return (
-    <div className="flex justify-center items-center gap-5">
-      <div id='scroll-container' className='rounded-4xl shadow-2xl max-w-80 max-h-140 overflow-y-scroll custom-scrollbar border-4 border-gray-500 ring-2 ring-offset-2 ring-border' style={{background: customColors?.background || theme.background, color: customColors?.textColor || theme.textColor}}>
+    <div className="flex justify-center items-center gap-5 max-sm:flex-col">
+      <div id='scroll-container' className='rounded-4xl shadow-2xl max-w-80 max-h-140 overflow-y-scroll custom-scrollbar border-4 border-gray-500 ring-2 ring-offset-2 ring-border max-sm:order-2' style={{background: customColors?.background || theme.background, color: customColors?.textColor || theme.textColor}}>
         <div className='flex justify-between items-center pt-4 p-5 sticky top-0 z-100' style={{background: customColors?.background || theme.background}} >
           <div className='text-sm font-semibold mr-5'>
            {time}
@@ -32,7 +32,7 @@ const PublicPagePreview = ({user, links, socials}: any) => {
         </div>
         <PublicPage user={user} links={links} socials={socials}/>
       </div>
-      <div className='bg-gray-300/50 p-3 rounded-full flex justify-center items-center max-sm:hidden'>
+      <div className='bg-gray-300/50 p-3 rounded-full flex justify-center items-center max-sm:p-2 max-sm:order-1'>
         <a href={`/${user?.username}`} target='_blank' rel="noreferrer" className='max-h-fit'><ExternalLink size={17} /></a>
       </div>
     </div>

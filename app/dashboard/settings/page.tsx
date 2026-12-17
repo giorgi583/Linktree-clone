@@ -20,7 +20,7 @@ const page = async () => {
       }
     });
   return (
-    <div className='flex flex-col gap-10'>
+    <div className='flex flex-col gap-10 max-sm:pb-20 max-w-6xl mx-auto'>
       <h1 className='text-3xl font-bold'>Settings</h1>
       <div className='bg-sidebar-accent p-5 rounded-2xl shadow flex flex-col gap-5 relative min-h-fit'>
         <h2 className='text-2xl font-semibold'>Preferences</h2>

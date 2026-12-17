@@ -17,9 +17,9 @@ const page = async () => {
   });
 
   return (
-    <div className='flex flex-col gap-10'>
+    <div className='flex flex-col gap-10 max-sm:pb-20 max-w-6xl mx-auto'>
       <h2 className='text-2xl font-bold p-5 border-b-2 mb-10'>Profile</h2>
-    <div className='bg-sidebar-accent p-10 rounded-2xl shadow'>
+    <div className='bg-sidebar-accent p-10 rounded-2xl shadow max-lg:p-1 max-sm:p-0'>
       <PersonalInfoForm user={user} />
     </div>
      <DeleteAcc />

@@ -22,7 +22,7 @@ const page = async () => {
     })
     if (!session) redirect('/login')
   return (
-    <div >
+    <div className='max-sm:pb-20'>
       <DashboardHeader username={user?.username} name={user?.name}/>
       <LinkProfile user={user} links={links}/>
       

@@ -29,7 +29,7 @@ const days = parsedDays;
   const topMax = data.topLinks[0]?.count ?? 1
 console.log('data:', data)
   return (
-    <div className={`mx-auto ${days > 30 ? "max-w-4xl" : "max-w-3xl"} space-y-10`}>
+    <div className={`mx-auto ${days > 30 ? "max-w-6xl" : "max-w-4xl"} space-y-10 max-sm:pb-20`}>
       <h1 className="text-2xl font-semibold">Analytics</h1>
       <DaysSetter />
       {data.allTimeClicks === 0 ? (
@@ -53,7 +53,7 @@ console.log('data:', data)
               <p className="text-sm text-muted-foreground">from mobile</p>
             </div>
           </section>
-            <section className="grid grid-cols-2 grid-rows-1 gap-x-5 w-full items-center my-20 justify-between bg-accent rounded-lg">
+            <section className="grid grid-cols-2 grid-rows-1 gap-x-5 w-full items-center my-20 justify-between bg-accent rounded-lg max-[500px]:grid-cols-1 max-[500px]:gap-y-5 max-[500px]:gap-x-0 max-[500px]:justify-items-center p-5">
               <PieChart data={data?.clicksByCountry} label='Countries' />
               <PieChart data={data?.linksByClicks} label='Links' />
             </section>

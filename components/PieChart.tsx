@@ -54,11 +54,11 @@ const gradient = data?.map((item: any, i: number) => {
     background: `conic-gradient(${gradient})`,
   }}
 />
-<div className="flex flex-wrap gap-5 max-w-80 bg-background p-2 rounded">
+<div className="flex flex-wrap gap-3 max-w-80 bg-background p-2 max-sm:p-1 rounded">
     {data?.map((item: any, i: number) => (
       <div key={i} className="flex items-center gap-2">
         <span className='w-4 h-4 rounded-full' style={{background: colors[i % colors.length]}}></span>
-        <span title={label === 'Countries' ? item.country : item.label} className="text-sm truncate max-w-35">{label === 'Countries' ? item.country : item.label}</span>
+        <span title={label === 'Countries' ? item.country : item.label} className="text-sm max-sm:text-xs truncate max-w-35">{label === 'Countries' ? item.country : item.label}</span>
         <span className="ml-auto text-brand-secondary">
         {label === 'Countries' ? item._count._all : item.clicks}
       </span>

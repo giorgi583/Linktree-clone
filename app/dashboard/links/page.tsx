@@ -39,7 +39,7 @@ const page = async () => {
     }
   })
   return (
-    <div className='max-sm:pb-20'>
+    <div className='max-sm:pb-20 max-w-6xl mx-auto'>
      <Link href="/dashboard" className="text-sm text-brand-secondary transition-colors duration-200 my-10 rounded-full p-2 hover:bg-brand-secondary/10">
         &larr; Back to Dashboard
       </Link>

@@ -20,13 +20,13 @@ export function ThemeStep({
   const pathname = usePathname()
   
   return (
-    <div className="space-y-6">
+    <div className={`space-y-6 ${pathname === "/dashboard/links" ? "pr-10" : ""}`}>
       <div>
         <h2 className="text-xl font-semibold">Pick a theme</h2>
         <p className="text-sm text-muted-foreground">You can change this later.</p>
       </div>
 
-      <div className={`grid ${pathname === "/dashboard/links" ? "grid-cols-4 gap-1" : "grid-cols-2  gap-4" }`}>
+      <div className={`grid ${pathname === "/dashboard/links" ? "grid-cols-4 gap-1" : "grid-cols-3  gap-4 max-md:grid-cols-2 max-[500px]:!grid-cols-1" }`}>
         {Object.entries(PRESET_THEMES).map(([key, value]) => {
           const isActive = selected === key
           return (
@@ -36,12 +36,12 @@ export function ThemeStep({
               onClick={() => onSelect(key)}
               whileTap={{ scale: 0.96 }}
               animate={{ scale: isActive ? 1.02 : 1 }}
-              className={`relative rounded-xl ${pathname === '/dashboard/links' ? 'w-25 p-1' : 'w-80 p-4'} border-2  text-left ${
+              className={`relative rounded-xl ${pathname === '/dashboard/links' ? 'max-w-25 p-1' : 'max-w-80 p-4 max-lg:max-w-60 max-sm:p-2 min-w-0'} border-2  text-left ${
                 isActive ? "border-brand" : "border-border"
               }`}
             >
               <div
-                className="h-16 rounded-lg mb-3 flex flex-col justify-between items-start p-2"
+                className="max-h-16 rounded-lg mb-3 flex flex-col justify-between items-start p-2"
                 style={{ background: value.background }}
               >
                 <div className='font-semibold text-lg' style={{ color: value.textColor }}>A</div>
@@ -72,7 +72,7 @@ export function ThemeStep({
        {pathname === '/onboarding' && <Button type="button" variant="ghost" onClick={onSkip}>
           Skip
         </Button>}
-       {pathname !== '/dashboard/settings' && <Button type="button" onClick={onNext}>
+       {pathname !== '/dashboard/settings' && <Button className={`${pathname === '/dashboard/links' && 'absolute top-0 right-15 max-sm:right-10'}`} type="button" onClick={onNext}>
          {pathname !== '/onboarding' ? 'Save' : 'Next' }
         </Button>}
       </div>
