@@ -9,7 +9,7 @@ import Loader from '@/components/ui/Loader'
 const page = () => {
   const [state, formAction, isPending] = useActionState(loginUser, null)  
   return (
-    <div className='min-h-screen bg-brand-tertiary'>  
+    <div className='min-h-screen bg-brand-tertiary px-5'>  
         <Link href={'/'} className='flex items-center gap-2 m-5 mx-5'>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 35" width="50" height="50" aria-hidden="true">
               <defs>
@@ -53,7 +53,7 @@ const page = () => {
             </div>
         { isPending && <Loader />}
         </div>
-        <div className='absolute bottom-5 right-5 w-20 h-20'>
+        <div className='absolute bottom-5 right-5 w-20 h-20 max-sm:w-16 max-sm:h-16 max-sm:bottom-3 max-sm:right-3'>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 35" width="100%" height="100%" aria-hidden="true">
                 <defs>
                   <linearGradient id="ribbonGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">

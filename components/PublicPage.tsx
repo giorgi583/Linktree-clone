@@ -45,7 +45,7 @@ const handleShare = (url: string) => {
  `
  }
 </style>
-    <div className={`flex flex-col justify-between items-center gap-5 w-full shadow-2xl h-full ${isPreview ? 'rounded-none p-2' : 'rounded-tl-3xl rounded-tr-3xl p-8'}`} style={{background: customColors?.background || theme.background, color: customColors?.textColor || theme.textColor}}>
+    <div className={`flex flex-col justify-between items-center gap-5 w-full shadow-2xl h-full ${isPreview ? 'rounded-none p-2' : 'rounded-tl-3xl rounded-tr-3xl p-8 max-sm:p-5'}`} style={{background: customColors?.background || theme.background, color: customColors?.textColor || theme.textColor}}>
     <div className={`flex justify-between items-center z-50 w-full sticky transition-all duration-200 ${isPreview ? 'top-2' : 'top-5'} ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full'}`}>
     <Link href={'/'} className='rounded-2xl px-2 py-1 text-white backdrop-blur-[5px]'  style={{backgroundColor: `color-mix(in srgb, ${ customColors?.background || theme.background}, ${ customColors?.textColor || theme.textColor})`}}><svg viewBox="0 0 35 35" width={isPreview ? "20" : "35"} height={ isPreview ? "20" : "35"} aria-hidden="true">
             <defs>
@@ -78,7 +78,7 @@ const handleShare = (url: string) => {
     </div>
 
     <div className="flex flex-col justify-center items-center gap-5">
-      <Link href={'/'} style={{backgroundColor: `color-mix(in srgb, ${customColors?.background || theme.background}, ${customColors?.textColor || theme.textColor})`}} className={`rounded-full px-3 py-2 text-white shadow-xl font-semibold ${isPreview ? 'text-sm my-2' : 'text-xl my-5'}`}>Get your own linktree</Link>
+      <Link href={'/'} style={{backgroundColor: `color-mix(in srgb, ${customColors?.background || theme.background}, ${customColors?.textColor || theme.textColor})`}} className={`rounded-full px-3 py-2 text-white shadow-xl font-semibold ${isPreview ? 'text-sm my-2' : 'text-xl my-5 max-sm:text-lg'}`}>Get your own linktree</Link>
       <ul className='flex flex-wrap justify-center gap-3 text-xs font-semibold'>
         <li className='hover:underline cursor-pointer'><a className='hover:underline cursor-pointer' href="">Cookie Preferences</a></li>
         <span>•</span>

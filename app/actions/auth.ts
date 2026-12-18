@@ -119,12 +119,13 @@ export async function setProfile(prevState: any, formData: FormData) {
   }
   const rawCustomColors = formData.get("customColors")
   const parsed = profileSchema.safeParse({
-    bio: formData.get("bio"),
-    avatarUrl: formData.get("avatarUrl"),
+    bio: formData.get("bio") || undefined,
+    avatarUrl: formData.get("avatarUrl") || undefined,
     theme: formData.get("theme"),
     customColors: rawCustomColors ? JSON.parse(rawCustomColors as string) : undefined,
   })
   if (!parsed.success) {
+    console.log("error:", parsed.error.issues[0].message)
     return { error: parsed.error.issues[0].message }
   }
 

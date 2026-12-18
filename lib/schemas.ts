@@ -28,7 +28,7 @@ export const usernameSchema = z.object({
 })
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Must be a valid hex color");
 export const profileSchema = z.object({
-  bio: z.string().max(160).optional(),
+  bio: z.string().max(160).nullable().optional(),
   theme: z.enum(["default", "night", "ocean", "pastel", "forest", "sunset", "mono", "bee", "custom"]).default("default"),
   email: z.string().email().optional(),
   name: z.string().min(3).max(30).optional(),
@@ -39,7 +39,7 @@ export const profileSchema = z.object({
       buttonText: hexColor,
       textColor: hexColor,
     }).nullable().optional(),
-  avatarUrl: z.url().optional(),
+  avatarUrl: z.url().nullable().optional(),
 })
 const socials = ["instagram", "x", "github", "linkedin", "youtube", "tiktok", "facebook", "snapchat", "pinterest", "reddit", "discord", "twitch", "telegram"]
 

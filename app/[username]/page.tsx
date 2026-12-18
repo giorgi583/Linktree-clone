@@ -33,7 +33,7 @@ const page = async ({params}: {params: Promise<{username: string}>}) => {
   console.log(customColors)
   return (
     <div className="min-h-screen flex justify-center" style={{background: `radial-gradient(circle, ${customColors?.background || theme.background}, ${ customColors?.textColor || theme.textColor})`}}>
-        <div className='min-w-100 max-w-120 mt-10'>
+        <div className='min-w-100 max-w-120 mt-10 max-sm:min-w-70 max-sm:mt-0'>
             <PublicPage user={user} links={links} socials={socials}/>
         </div>
     </div>

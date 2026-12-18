@@ -24,7 +24,7 @@ export function ProfileSetupWizard({user}: { user?: any }) {
 }, [updateState])
  if(pathname === '/dashboard/settings') {
  return (
-  <form className="min-w-100" action={updateAction}>
+  <form className="min-w-100 max-sm:min-w-70" action={updateAction}>
      <input type="hidden" name="theme" value={theme} />
   <motion.div
             key="theme"
@@ -36,7 +36,7 @@ export function ProfileSetupWizard({user}: { user?: any }) {
               selected={theme}
               onSelect={setTheme}
               onNext={() => setStep("details")}
-              onSkip={() => setStep("details")} // skip just keeps the default/current value
+              onSkip={() => setStep("details")} 
             />
           </motion.div>
           <button className="bg-brand text-white hover:bg-brand/90 p-2 rounded-md" type="submit" disabled={isUpdating}>
@@ -46,7 +46,7 @@ export function ProfileSetupWizard({user}: { user?: any }) {
  )
  }
   return (
-    <form className="min-w-100" action={formAction}>
+    <form className="min-w-100 max-sm:min-w-70" action={formAction}>
       {/* theme travels with the form as a hidden field, updated by step 1 */}
       <input type="hidden" name="theme" value={theme} />
 
@@ -62,7 +62,7 @@ export function ProfileSetupWizard({user}: { user?: any }) {
               selected={theme}
               onSelect={setTheme}
               onNext={() => setStep("details")}
-              onSkip={() => setStep("details")} // skip just keeps the default/current value
+              onSkip={() => setStep("details")} 
             />
           </motion.div>
         ) : (

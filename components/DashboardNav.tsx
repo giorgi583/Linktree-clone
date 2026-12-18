@@ -3,7 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useSearchParams } from "next/navigation"
-import { Link2, BarChart3, UserRound, Settings, LayoutDashboard, LogOut } from "lucide-react"
+import { Link2, BarChart3, UserRound, Settings, LayoutDashboard, LogOut, CheckCircle } from "lucide-react"
 import { signOut } from "next-auth/react"
 import userPic from '../public/user-icon.webp'
 
@@ -77,9 +77,10 @@ export function DashboardNav({
       </div>
 
       <div className="px-2">
-        {(!bio || !avatarUrl) && <div className="mb-3 flex flex-col gap-2  rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground-secondary">
-          <p className="text-sm text-stone-500">Complete your profile to get started.</p>
-          <Link  href="/onboarding" className="font-semibold text-brand-secondary rounded-full p-3 bg-brand-tertiary">Complete profile</Link>
+        {(!bio || !avatarUrl) && <div className="mb-3 flex flex-col gap-2  rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground-secondary max-md:px-1">
+          <p className="text-sm text-stone-500 max-md:hidden">Complete your profile to get started.</p>
+          <Link  href="/onboarding" className="font-semibold text-brand-secondary rounded-full p-3 bg-brand-tertiary max-md:hidden">Complete profile</Link>
+          <Link title="Complete profile" href="/onboarding" className="text-brand-secondary rounded-full p-2 bg-brand-tertiary min-md:hidden"><CheckCircle className="w-4 h-4" /></Link>
           </div>}
         <a
           href={`/${username}`}
