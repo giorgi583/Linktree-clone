@@ -5,7 +5,7 @@ import { FaGoogle, FaGithub } from 'react-icons/fa'
 import {signIn} from 'next-auth/react'
 import { useActionState } from 'react'
 import {createUser} from '../app/actions/auth'
-import Loader from './ui/Loader';
+import Loader from './Loader';
 const RegisterForm = () => {
     const [state, formAction, isPending] = useActionState(createUser, null)
     const [showPassword, setShowPassword] = useState(false);

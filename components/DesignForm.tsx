@@ -1,7 +1,7 @@
 "use client"
 import { PRESET_THEMES } from '@/lib/themes';
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import Loader from './ui/Loader';
+import Loader from './Loader';
 import {useState, useActionState, useEffect} from 'react'
 import { ThemeStep } from './themeSelector';
 import { updateTheme, disableCustomColors } from '@/app/actions/prefferences';

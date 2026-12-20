@@ -3,9 +3,11 @@
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useSearchParams } from "next/navigation"
-import { Link2, BarChart3, UserRound, Settings, LayoutDashboard, LogOut, CheckCircle } from "lucide-react"
+import { Link2, BarChart3, UserRound, Settings, LayoutDashboard, LogOut, CheckCircle, ChartNoAxesColumnIncreasing, ChartLine, ChartPie, CircleGauge, ArrowRight } from "lucide-react"
 import { signOut } from "next-auth/react"
+import ProgressCircle from "./ProgressCircle"
 import userPic from '../public/user-icon.webp'
+import React, { useRef } from "react"
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -28,7 +30,29 @@ export function DashboardNav({
 }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
-
+  const [position, setPosition] = React.useState({left: 0, width: 0})
+  
+const navRef = useRef<HTMLElement>(null);
+  const indicatorRef = useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const updatePosition = () => {
+      const nav = navRef.current
+      const indicator = indicatorRef.current
+      if(!nav || !indicator) return;
+      const activeLink = nav.querySelector(`[data-active="true"]`) as HTMLElement | null;
+      if (!activeLink) return;
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+      setPosition({left: linkRect.left - navRect.left, width: linkRect.width})
+    }
+    updatePosition()
+    const resizeObserver = new ResizeObserver(updatePosition)
+    if(navRef.current) resizeObserver.observe(navRef.current)
+    window.addEventListener('resize', updatePosition)
+    return () => {
+      resizeObserver.disconnect()
+      window.removeEventListener('resize', updatePosition)}
+  }, [pathname, searchParams])
   return (
     <>
     <aside className="flex w-16 flex-col justify-between border-r border-border py-6 md:w-56 max-sm:hidden">
@@ -68,7 +92,7 @@ export function DashboardNav({
                     : "text-sidebar-accent-foreground hover:bg-border"
                 }`}
               >
-                <Icon size={18} strokeWidth={isActive ? 2.5 : 2} />
+                <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
                 <span className="hidden md:inline">{label}</span>
               </Link>
             )
@@ -77,10 +101,11 @@ export function DashboardNav({
       </div>
 
       <div className="px-2">
-        {(!bio || !avatarUrl) && <div className="mb-3 flex flex-col gap-2  rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground-secondary max-md:px-1">
+        {(!bio || !avatarUrl) && <div className="mb-3 flex flex-col gap-2  rounded-xl border border-border bg-muted px-3 py-2 max-md:px-0 max-md:py-0 text-sm text-foreground-secondary">
           <p className="text-sm text-stone-500 max-md:hidden">Complete your profile to get started.</p>
-          <Link  href="/onboarding" className="font-semibold text-brand-secondary rounded-full p-3 bg-brand-tertiary max-md:hidden">Complete profile</Link>
-          <Link title="Complete profile" href="/onboarding" className="text-brand-secondary rounded-full p-2 bg-brand-tertiary min-md:hidden"><CheckCircle className="w-4 h-4" /></Link>
+          <Link title="Complete profile" href="/onboarding" className="text-brand-secondary rounded-xl flex flex-col items-center gap-2 p-2 bg-brand-tertiary"><ProgressCircle progress={75} /> 
+          <p className="text-sm font-medium flex items-center gap-2 max-md:hidden">Complete Profile <ArrowRight className="w-4 h-4" /></p>
+          </Link>
           </div>}
         <a
           href={`/${username}`}
@@ -103,18 +128,20 @@ export function DashboardNav({
         </button>
       </div>
     </aside>
-    <aside className="fixed bottom-2 left-2 right-2 z-50 flex gap-2 rounded-full border border-border backdrop-blur-lg px-5 py-3 text-brand-tertiary sm:hidden max-[400px]:px-3 max-[400px]:py-2 z-150">
-     <nav className="flex items-center justify-between w-full gap-1 px-2">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-
+    <aside className="fixed bottom-2 left-2 right-2 flex gap-2 rounded-full border border-border backdrop-blur-lg px-6 py-3 text-brand-tertiary sm:hidden max-[400px]:px-3 max-[400px]:py-2 z-150">
+     <nav ref={navRef} className="flex items-center justify-between w-full gap-1 relative">
+      <div ref={indicatorRef} className="w-5 h-9 rounded-md bg-brand-secondary/10 absolute top-0 left-1 pointer-events-none transition-all duration-300"
+      style={{transform: `translateX(${position.left}px)`, width: position.width}}/>
+          {NAV_ITEMS.map(({ href, label, icon: Icon }) => { 
             const isActive = pathname === (searchParams.get("days") ? href.split('?')[0] : href)
             return (
               <Link
                 key={href}
                 href={href}
+                data-active={isActive}
                 className={`flex items-center gap-3 rounded-md px-3 py-2 text-base transition-colors ${
                   isActive
-                    ? "bg-brand-secondary/10 text-brand-secondary font-medium"
+                    ? "text-brand-secondary font-medium"
                     : "text-foreground hover:bg-stone-100"
                 }`}
               >

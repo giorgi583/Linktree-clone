@@ -1,7 +1,7 @@
 import { Plus, XIcon } from 'lucide-react'
 import {useActionState, useEffect} from 'react'
 import { createLink } from '@/app/actions/links'
-import Loader from './ui/Loader'
+import Loader from './Loader'
 import toast from 'react-hot-toast'
 const AddLink = ({setAddLink}: any) => {
     const [actionState, formAction, ispending] = useActionState(createLink, null)

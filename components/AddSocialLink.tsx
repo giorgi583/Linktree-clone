@@ -1,7 +1,7 @@
 import React from 'react'
 import { createLink } from '@/app/actions/links'
 import {useActionState, useEffect} from 'react'
-import Loader from './ui/Loader'
+import Loader from './Loader'
 import toast from 'react-hot-toast'
 import { XIcon } from 'lucide-react'
 const AddSocialLink = ({chosenSocial}: {chosenSocial: string | null}) => {

@@ -5,7 +5,7 @@ import { FaGithub, FaGoogle } from 'react-icons/fa'
 import { useSession, signIn } from "next-auth/react"
 import { loginUser } from '../actions/auth'
 import { useActionState } from 'react'
-import Loader from '@/components/ui/Loader'
+import Loader from '@/components/Loader'
 const page = () => {
   const [state, formAction, isPending] = useActionState(loginUser, null)  
   return (
